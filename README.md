@@ -14,7 +14,7 @@ Use Termux from F-Droid or GitHub. The Play Store build differs and is untested.
 
 ```sh
 pkg update && pkg install -y git
-git clone -b arena/5d88e6cb-divi https://github.com/crossberry-in/Divi.git
+git clone https://github.com/crossberry-in/Divi.git
 cd Divi
 ./scripts/install.sh
 ./start.sh
