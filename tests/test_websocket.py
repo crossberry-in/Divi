@@ -68,7 +68,7 @@ def test_refuses_public_bind(tmp_path):
         Server(tmp_path, "0.0.0.0", 1)
 
 
-async def test_secrets_are_private_files(rig):
+async def test_secrets_are_private_files(rig, ui):
     for name in ("token", "settings.json"):
         assert stat.S_IMODE((rig.home / name).stat().st_mode) == 0o600
     assert not {"code", "pairing_code"} & set(json.loads((rig.home / "settings.json").read_text()))

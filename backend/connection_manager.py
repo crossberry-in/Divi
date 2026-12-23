@@ -82,7 +82,7 @@ class ConnectionManager:
             "serial": self.serial, "method": self.method,
             "device": self.device_name(), "sockets": self.sockets, "socket": self.socket,
             "port": self.port, "packages": {p: CHROMIUM_PACKAGES[p] for p in self.packages},
-            "pairing": self.pairing_ports, "steps": self.steps,
+            "pairing": self.pairing_ports, "steps": list(self.steps),
             "browser": self.browser.version if self.phase == "connected" else {},
             "since": self.connected_since, "reconnects": self.reconnects,
         }
@@ -196,6 +196,7 @@ class ConnectionManager:
 
     def _step(self, name: str, status: str, detail: str) -> None:
         self.steps.append({"name": name, "status": status, "detail": detail})
+        self._notify()      # show progress while slower steps run
 
     async def _cycle(self) -> float:
         if self.phase == "connected" and not self._restart:
@@ -378,7 +379,7 @@ class ConnectionManager:
         if created:
             self._owned.add((serial, self.port))
         self._step("Port forward", "ok",
-                   f"127.0.0.1:{self.port} → {self.socket} ({'created' if created else 'reused'})")
+                   f"127.0.0.1:{self.port} to {self.socket} ({'created' if created else 'reused'})")
         try:
             await self.browser.start(self.port)
         except AppError as exc:

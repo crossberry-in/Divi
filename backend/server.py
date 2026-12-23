@@ -201,12 +201,16 @@ def main() -> int:
     home = state_dir()
     lines = setup_logging(home, args.verbose)
 
-    lock = open(home / "server.lock", "w")
+    # Opened without truncating: the file holds the running instance's pid.
+    lock = open(home / "server.lock", "a+")
     try:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
     except OSError:
         log.error("another instance is already running")
         return 3
+    lock.truncate(0)
+    lock.write(str(os.getpid()))
+    lock.flush()
     try:
         asyncio.run(serve(Server(home, args.host, args.port, cdp_port=args.cdp_port, log_lines=lines)))
     except OSError as exc:
