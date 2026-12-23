@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sign in · Android DevTools Browser</title>
+<link rel="icon" href="/icon.svg"><link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="login">
+<main>
+  <h1>Unlock DevTools</h1>
+  <p>Any app on this phone could reach this address, so the first visit needs a key. Get a one-tap link by running this in Termux:</p>
+  <pre>./status.sh --open</pre>
+  <form method="post" action="/login">
+    <label for="token">Or paste the access key</label>
+    <input id="token" name="token" type="password" autocomplete="current-password" autocapitalize="off" spellcheck="false" required>
+    <p id="wrong" class="error" role="alert" hidden>That key did not match. <code>./status.sh</code> prints the current one.</p>
+    <button class="btn primary">Unlock</button>
+  </form>
+</main>
+<script src="/js/login.js"></script>
+</body>
+</html>
