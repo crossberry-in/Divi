@@ -179,18 +179,23 @@ export function createElements(app) {
   async function flip(node) {
     if (node.open) { node.open = false; refresh(node); } else await expand(node);
   }
+  /** The row showing a node. Short text is shown inside its parent's row. */
+  const lineOf = node => [node?.line, node?.owner?.line].find(l => l?.isConnected);
   function mark() {
     tree.querySelector('.node.selected')?.classList.remove('selected');
-    (selected?.line?.isConnected ? selected.line : selected?.owner?.line)?.classList.add('selected');
+    lineOf(selected)?.classList.add('selected');
   }
 
   // -- selection ----------------------------------------------------------------------
   async function select(node, { quiet = false, reveal = false } = {}) {
     selected = node;
     if (reveal) {
-      for (let p = node.parent; p; p = p.parent) p.open = true;
-      renderTree();
-      node.line?.scrollIntoView({ block: 'center' });
+      // Redraw only from the outermost closed ancestor: large pages are slow to rebuild.
+      let top = null;
+      for (let p = node.parent; p; p = p.parent) if (!p.open) { p.open = true; top = p; }
+      if (top?.el?.isConnected) top.el.replaceWith(build(top, top.depth));
+      if (!lineOf(node)) renderTree();
+      lineOf(node)?.scrollIntoView({ block: 'center' });
     }
     mark();
     const chain = [];

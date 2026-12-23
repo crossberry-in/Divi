@@ -154,3 +154,13 @@ def test_network_log_is_bounded_and_extra_info_may_come_first():
     store.handle("Network.requestWillBeSent", {
         "requestId": "e", "timestamp": 1, "wallTime": 1, "request": {"url": "u", "method": "GET", "headers": {}}})
     assert store.entries["e"]["reqHeaders"] == {"cookie": "real"}
+
+
+def test_failed_navigation_stays_failed():
+    """Chrome reports its error page as `loadingFinished` with the failed request's id."""
+    from backend.events import NetworkStore
+    store = NetworkStore()
+    store.handle("Network.requestWillBeSent", {"requestId": "1", "timestamp": 1, "request": {"url": "https://x/"}})
+    store.handle("Network.loadingFailed", {"requestId": "1", "timestamp": 2, "errorText": "net::ERR_X"})
+    assert store.handle("Network.loadingFinished", {"requestId": "1", "timestamp": 3, "encodedDataLength": 0}) == []
+    assert store.list()[0]["state"] == "failed"

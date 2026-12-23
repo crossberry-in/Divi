@@ -73,3 +73,8 @@ def build() -> web.Application:
                     web.route("*", "/data", data), web.get("/redirect", redirect),
                     web.get("/slow", slow), web.get("/socket", socket)])
     return app
+
+
+if __name__ == "__main__":
+    import sys
+    web.run_app(build(), host="127.0.0.1", port=int(sys.argv[1]) if len(sys.argv) > 1 else 20500)

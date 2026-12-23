@@ -205,6 +205,8 @@ class NetworkStore:
             entry["size"] += p.get("encodedDataLength", 0)
             return []
         elif method == "Network.loadingFinished":
+            if entry["state"] == "failed":
+                return []       # Chrome's own error page finished loading under the same id
             entry.update(state="done", duration=max(0, (p["timestamp"] - entry["startTs"]) * 1000),
                          size=p.get("encodedDataLength") or entry["size"])
         elif method == "Network.loadingFailed":
