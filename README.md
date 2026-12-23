@@ -73,11 +73,11 @@ Options are environment variables: `ADTB_PORT` (8765), `ADTB_CDP_PORT` (9222) an
 | You see | Do this |
 | --- | --- |
 | Wireless debugging was not found | Check that Wi-Fi and Wireless debugging are on, then **Look again**. If it stays, use **Connect by address** with the IP and port from the Wireless debugging screen. |
-| This phone is not paired | Pair it. This also happens after *Revoke authorisations*, or when Termux's data was cleared. |
+| Wireless debugging is on, but not paired with this app | Pair it. This also happens after *Revoke authorisations*, or when Termux's data was cleared. |
 | Pairing failed | Use the port inside the pairing *dialog*, not the one on the main screen. Codes expire when the dialog closes. |
 | Chrome is not running | Tap **Open Chrome**. |
-| Chrome has no DevTools socket | Open a normal page in Chrome and wait a few seconds. Force-stop Chrome once if it persists. |
-| Port 8765 is in use | `ADTB_PORT=8770 ./start.sh` |
+| Chrome is running but has not opened its debugging socket | Open a normal page in Chrome and wait a few seconds. Force-stop Chrome once if it persists. |
+| Cannot listen on 127.0.0.1:8765 | `ADTB_PORT=8770 ./start.sh` |
 | Port 9222 is in use | Nothing. The app takes a free port and shows it in Settings. |
 | It stops when Termux is in the background | Set Termux's battery use to *Unrestricted* and use `--wake-lock`. On Android 12 and later, *Signal 9* means the system killed Termux's child processes: turn on **Disable child process restrictions** in Developer options where it exists. |
 | Python packages are missing | `./scripts/install.sh`, also after a Termux Python upgrade |
